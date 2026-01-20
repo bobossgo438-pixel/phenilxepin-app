@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Phenilxepin - Нежный уход 💕</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Phenilxepin">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 50%, #e6f3ff 100%);
+            min-height: 100vh;
+            color: #5a4a6a;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(177, 156, 217, 0.2);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ffb3d9 0%, #c299ff 50%, #a366ff 100%);
+            color: white;
+            padding: 40px 20px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(177, 156, 217, 0.2);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 20px 10px;
+            border: none;
+            background: none;
+            color: #a366ff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .tab-button.active {
+            color: #8b4dc7;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .tab-content {
+            padding: 30px 25px;
+            display: none;
+            animation: gentleFade 0.6s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes gentleFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(177, 156, 217, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #7b4ba6;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #8b7a9b;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(177, 156, 217, 0.3);
+            border-radius: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ffb3d9 0%, #c299ff 50%, #a366ff 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* Service Worker Registration */
+        <script>
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('service-worker.js')
+              .then(registration => {
+                console.log('ServiceWorker зарегистрирован:', registration.scope);
+              })
+              .catch(error => {
+                console.log('Ошибка регистрации ServiceWorker:', error);
+              });
+          });
+        }
+        </script>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="font-size: 35px; margin-bottom: 10px;">💕</div>
+            <h1>Phenilxepin</h1>
+            <p>Твой нежный помощник заботы о себе</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('reminders')">💗 Напоминания</button>
+            <button class="tab-button" onclick="showTab('calories')">🌸 Калории</button>
+            <button class="tab-button" onclick="showTab('weight')">🦢 Вес</button>
+        </div>
+
+        <!-- Вкладка Напоминания -->
+        <div id="reminders" class="tab-content active">
+            <div class="feature-card">
+                <span class="feature-icon">💝</span>
+                <h3 class="feature-title">Нежные напоминания</h3>
+                <p>Милое напоминание о заботе о себе в мягкие моменты дня</p>
+            </div>
+
+            <div class="input-group">
+                <label>🕰️ Время для себя:</label>
+                <input type="time" id="pillTime">
+            </div>
+
+            <div class="input-group">
+                <label>💊 Количество любви (мг):</label>
+                <input type="number" id="pillDose" placeholder="Например: 50" min="1">
+            </div>
+
+            <button class="btn" onclick="addReminder()">Добавить в свою сказку</button>
+
+            <div id="remindersList" style="margin-top: 25px;"></div>
+        </div>
+
+        <!-- Вкладка Калории -->
+        <div id="calories" class="tab-content">
+            <div class="feature-card">
+                <span class="feature-icon">🌸</span>
+                <h3 class="feature-title">Любящие продукты</h3>
+                <p>Добавь продукты, которые питают твою красоту</p>
+                
+                <div class="input-group">
+                    <label>🌸 Название деликатеса:</label>
+                    <input type="text" id="foodName" placeholder="Например: Ягодный салат">
+                </div>
+
+                <div class="input-group">
+                    <label>✨ Энергия красоты (на 100г):</label>
+                    <input type="number" id="foodCalories" placeholder="Например: 52" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label>💫 Порция нежности (грамм):</label>
+                    <input type="number" id="foodWeight" placeholder="Например: 150" min="1">
+                </div>
+
+                <button class="btn" onclick="addFood()">Добавить в свою корзину</button>
+            </div>
+
+            <div id="foodList" style="margin-top: 25px;"></div>
+        </div>
+
+        <!-- Вкладка Вес -->
+        <div id="weight" class="tab-content">
+            <div class="feature-card">
+                <span class="feature-icon">🦢</span>
+                <h3 class="feature-title">Нежное измерение</h3>
+                <p>Отмечай свой путь к желаемой легкости с любовью</p>
+                
+                <div class="input-group">
+                    <label>🌙 Твоя текущая грация (кг):</label>
+                    <input type="number" id="newWeight" placeholder="Например: 55.5" step="0.1" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label>⭐ Желаемая легкость (кг):</label>
+                    <input type="number" id="goalWeight" placeholder="Например: 52" step="0.1" min="1">
+                </div>
+
+                <button class="btn" onclick="updateWeight()">Сохранить с любовью</button>
+            </div>
+
+            <div id="weightHistory" style="margin-top: 25px;"></div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript код здесь (добавьте ваш код)
+        let reminders = JSON.parse(localStorage.getItem('phenilxepinReminders')) || [];
+        let dailyFood = JSON.parse(localStorage.getItem('dailyFood')) || [];
+        let weightHistory = JSON.parse(localStorage.getItem('weightHistory')) || [];
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'calories') {
+                updateCaloriesDisplay();
+            } else if (tabName === 'weight') {
+                updateWeightDisplay();
+            }
+        }
+
+        function addReminder() {
+            const time = document.getElementById('pillTime').value;
+            const dose = document.getElementById('pillDose').value;
+            
+            if (!time || !dose) {
+                alert('Пожалуйста, заполните все поля с любовью к себе 💕');
+                return;
+            }
+
+            const reminder = {
+                id: Date.now(),
+                time: time,
+                dose: dose,
+                name: 'Phenilxepin',
+                active: true
+            };
+
+            reminders.push(reminder);
+            localStorage.setItem('phenilxepinReminders', JSON.stringify(reminders));
+            
+            document.getElementById('pillTime').value = '';
+            document.getElementById('pillDose').value = '';
+            
+            alert('Напоминание добавлено с любовью 💕');
+            displayReminders();
+        }
+
+        function displayReminders() {
+            const remindersList = document.getElementById('remindersList');
+            remindersList.innerHTML = '';
+
+            reminders.forEach(reminder => {
+                const reminderElement = document.createElement('div');
+                reminderElement.className = 'feature-card';
+                reminderElement.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 20px; color: #7b4ba6;"><strong>${reminder.time}</strong></div>
+                            <div style="color: #9a8aab;">${reminder.name} - ${reminder.dose}мг нежности</div>
+                        </div>
+                        <div style="color: #a366ff;">💕</div>
+                    </div>
+                `;
+                remindersList.appendChild(reminderElement);
+            });
+        }
+
+        function addFood() {
+            const name = document.getElementById('foodName').value;
+            const calories = parseInt(document.getElementById('foodCalories').value);
+            const weight = parseInt(document.getElementById('foodWeight').value);
+
+            if (!name || !calories || !weight) {
+                alert('Пожалуйста, заполните все поля с любовью к себе 💕');
+                return;
+            }
+
+            const totalCalories = Math.round((calories * weight) / 100);
+            const food = {
+                id: Date.now(),
+                name: name,
+                calories: totalCalories,
+                weight: weight,
+                time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            dailyFood.push(food);
+            localStorage.setItem('dailyFood', JSON.stringify(dailyFood));
+            
+            document.getElementById('foodName').value = '';
+            document.getElementById('foodCalories').value = '';
+            document.getElementById('foodWeight').value = '';
+            
+            alert(`${name} добавлен в твою сказку ✨ (+${totalCalories} ед. нежности)`);
+            displayFoodList();
+        }
+
+        function displayFoodList() {
+            const foodList = document.getElementById('foodList');
+            foodList.innerHTML = '';
+
+            dailyFood.forEach(food => {
+                const foodElement = document.createElement('div');
+                foodElement.className = 'feature-card';
+                foodElement.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 18px; color: #7b4ba6;"><strong>${food.name}</strong></div>
+                            <div style="color: #9a8aab;">${food.weight}г нежности</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 18px; color: #a366ff;"><strong>${food.calories}</strong></div>
+                            <div style="color: #9a8aab; font-size: 14px;">в ${food.time}</div>
+                        </div>
+                    </div>
+                `;
+                foodList.appendChild(foodElement);
+            });
+        }
+
+        function updateWeight() {
+            const newWeight = parseFloat(document.getElementById('newWeight').value);
+            const goalWeight = parseFloat(document.getElementById('goalWeight').value);
+
+            if (!newWeight) {
+                alert('Пожалуйста, введи свой вес с любовью к себе 💕');
+                return;
+            }
+
+            const weightEntry = {
+                weight: newWeight,
+                goal: goalWeight || null,
+                date: new Date().toISOString()
+            };
+
+            weightHistory.push(weightEntry);
+            localStorage.setItem('weightHistory', JSON.stringify(weightHistory));
+            
+            document.getElementById('newWeight').value = '';
+            if (goalWeight) {
+                document.getElementById('goalWeight').value = '';
+            }
+            
+            alert('Вес сохранен с заботой о себе 💝');
+            displayWeightHistory();
+        }
+
+        function displayWeightHistory() {
+            const historyContainer = document.getElementById('weightHistory');
+            historyContainer.innerHTML = '';
+
+            weightHistory.slice(-5).reverse().forEach(entry => {
+                const date = new Date(entry.date);
+                const dateStr = date.toLocaleDateString('ru-RU', { 
+                    day: 'numeric', 
+                    month: 'short' 
+                });
+                
+                const weightElement = document.createElement('div');
+                weightElement.className = 'feature-card';
+                weightElement.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="color: #9a8aab;">${dateStr}</div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 18px; color: #a366ff;"><strong>${entry.weight.toFixed(1)} кг</strong></div>
+                            ${entry.goal ? `<div style="color: #b8a8c8; font-size: 14px;">цель: ${entry.goal.toFixed(1)} кг</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                historyContainer.appendChild(weightElement);
+            });
+        }
+
+        function updateCaloriesDisplay() {
+            const totalCalories = dailyFood.reduce((sum, food) => sum + food.calories, 0);
+            // Здесь можно добавить отображение калорий
+        }
+
+        // Инициализация
+        displayReminders();
+        displayFoodList();
+        displayWeightHistory();
+
+        // Проверка напоминаний каждую минуту
+        setInterval(() => {
+            reminders.forEach(reminder => {
+                if (reminder.active) {
+                    const now = new Date();
+                    const currentTime = now.getHours().toString().padStart(2, '0') + ':' + 
+                                      now.getMinutes().toString().padStart(2, '0');
+                    
+                    if (currentTime === reminder.time) {
+                        alert(`Время для заботы о себе: ${reminder.name} - ${reminder.dose}мг нежности 💕`);
+                    }
+                }
+            });
+        }, 60000);
+    </script>
+</body>
+</html>

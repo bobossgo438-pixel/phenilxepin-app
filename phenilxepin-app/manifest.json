@@ -1,0 +1,10 @@
+{
+  "name": "Phenilxepin - Нежный уход",
+  "short_name": "Phenilxepin",
+  "description": "Твой персональный помощник заботы о себе",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffeef8",
+  "theme_color": "#ffb3d9",
+  "orientation": "portrait"
+}
